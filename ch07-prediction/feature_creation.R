@@ -70,6 +70,7 @@ session_based_features <- function(events_data, current_week) {
   events_data |>
     filter(week <= current_week) |>
     distinct(user, session_id, session_len) |>
+    filter(session_len > 0) |>
     group_by(user) |>
     mutate(session_cnt = n(),
            avg_session_len = median(session_len),
